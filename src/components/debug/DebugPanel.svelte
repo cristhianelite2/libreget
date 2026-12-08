@@ -51,7 +51,7 @@
       await navigator.clipboard.writeText(report);
       showToast("success", $t("debug.report_copied"));
     } catch {
-      showToast("error", "Failed to copy report");
+      showToast("error", $t('ui.DebugPanel.failed_to_copy_report'));
     } finally {
       copying = false;
     }

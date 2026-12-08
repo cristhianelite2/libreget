@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from "$lib/i18n";
   import { studyPlayerSeekHeatmap, type SeekHeatmap } from "$lib/player-types";
 
   type Props = {
@@ -41,16 +42,16 @@
 </script>
 
 {#if !loading && !error && showPanel && heatmap}
-  <section class="heat" aria-label="Análise de seeks na aula">
+  <section class="heat" aria-label={$t('ui.PlayerHeatmap.lesson_seek_analysis')}>
     <header class="head">
-      <span class="eyebrow">Análise</span>
-      <h3>Distribuição de retornos</h3>
-      <span class="count">{heatmap.total_seeks} seeks</span>
+      <span class="eyebrow">{$t('ui.PlayerHeatmap.analysis')}</span>
+      <h3>{$t('ui.PlayerHeatmap.rewind_distribution')}</h3>
+      <span class="count">{heatmap.total_seeks} {$t('ui.PlayerHeatmap.seeks')}</span>
     </header>
     <p class="hint">
-      Cada barra representa 10 segundos. Barras altas indicam onde você (ou outros) voltaram mais — provavelmente trecho mais difícil.
+      {$t('ui.PlayerHeatmap.each_bar_is_10_seconds_tall_bars_show_wh')}
     </p>
-    <div class="track" role="img" aria-label="Heatmap de seeks">
+    <div class="track" role="img" aria-label={$t('ui.PlayerHeatmap.seek_heatmap')}>
       <svg viewBox="0 0 {Math.max(heatmap.buckets.length, 1)} 40" preserveAspectRatio="none" width="100%" height="40">
         {#each heatmap.buckets as v, i (i)}
           {@const ratio = maxBucket > 0 ? v / maxBucket : 0}

@@ -211,7 +211,7 @@
             <select class="input" bind:value={format}>
               <option value="base64">base64</option><option value="base32">base32</option>
               <option value="hex">hex</option><option value="url">URL</option>
-              <option value="html">HTML</option><option value="binary">binário</option>
+              <option value="html">HTML</option><option value="binary">{$t('ui.Ctf.binary')}</option>
               <option value="decimal">decimal</option><option value="morse">morse</option>
             </select>
             <button class="toggle" class:on={decode} type="button" role="switch" aria-checked={decode} aria-label={$t("tools.ctf.decode")} onclick={() => (decode = !decode)}><span class="toggle-knob"></span></button>

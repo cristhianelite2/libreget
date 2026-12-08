@@ -39,7 +39,7 @@
       <div class="group-row"><div class="group-row-content"><input class="input" type="url" bind:value={url} placeholder="https://…/playlist.m3u8 · https://…/manifest.mpd" /></div></div>
       <div class="group-row">
         <div class="group-row-content"><div class="group-row-title">{$t("tools.common.output_folder")}</div><div class="group-row-sub mono">{dest || $t("tools.common.ask_on_run")}</div></div>
-        <div class="group-row-trailing btn-row"><input class="input" type="text" bind:value={name} placeholder="nome.mp4" style:width="12em" /><button class="btn btn-secondary btn-sm" type="button" onclick={async () => { const d = await pickDir(); if (d) dest = d; }}>{$t("tools.common.choose")}</button></div>
+        <div class="group-row-trailing btn-row"><input class="input" type="text" bind:value={name} placeholder={$t('ui.Manifest.name_mp4')} style:width="12em" /><button class="btn btn-secondary btn-sm" type="button" onclick={async () => { const d = await pickDir(); if (d) dest = d; }}>{$t("tools.common.choose")}</button></div>
       </div>
       <div class="group-row">
         <div class="group-row-content"><div class="group-row-title">Referer</div><div class="group-row-sub">{$t("tools.manifest.referer_hint")}</div></div>

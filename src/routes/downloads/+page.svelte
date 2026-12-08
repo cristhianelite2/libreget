@@ -227,7 +227,7 @@
   }
 
   async function cancelGenericDownload(id: number) {
-    markGenericComplete(id, false, "Download cancelled");
+    markGenericComplete(id, false, $t('ui.Downloads.download_cancelled'));
     try {
       await invoke("cancel_generic_download", { downloadId: id });
     } catch {
@@ -1160,7 +1160,7 @@
               ></div>
             </div>
             {#if item.status === "downloading" && item.percent <= 0 && (!isTransferPhase(item.phase) || item.queueKind === "image")}
-              <span class="item-percent indeterminate-glyph" title="Progress indeterminate">&hellip;</span>
+              <span class="item-percent indeterminate-glyph" title={$t('ui.Downloads.progress_indeterminate')}>&hellip;</span>
             {:else}
               <span class="item-percent">{Math.max(0, item.percent).toFixed(0)}%</span>
             {/if}

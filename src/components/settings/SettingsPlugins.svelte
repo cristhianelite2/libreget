@@ -122,8 +122,8 @@
       <div class="divider"></div>
       <div class="setting-row">
         <div class="setting-col">
-          <span class="setting-label">Official repository</span>
-          <span class="setting-path">v0.4.5 releases, source code, and standalone install zips.</span>
+          <span class="setting-label">{$t('ui.SettingsPlugins.official_repository')}</span>
+          <span class="setting-path">{$t('ui.SettingsPlugins.v0_4_5_releases_source_code_and_standalo')}</span>
         </div>
         <a
           class="button"
@@ -177,21 +177,21 @@
   <div class="overlay" role="presentation" onclick={(e) => { if (e.target === e.currentTarget) closeInstall(); }}>
     <div class="dialog" role="dialog" aria-modal="true">
       <header class="head">
-        <h3>Instalar / Atualizar extensão — {browserLabel(installModal.browser)}</h3>
-        <button class="close" onclick={closeInstall} aria-label="fechar">×</button>
+        <h3>{$t('ui.SettingsPlugins.install_update_extension')} — {browserLabel(installModal.browser)}</h3>
+        <button class="close" onclick={closeInstall} aria-label={$t('ui.SettingsPlugins.close')}>×</button>
       </header>
       <div class="body">
-        <p>A extensão foi extraída para:</p>
+        <p>{$t('ui.SettingsPlugins.the_extension_was_extracted_to')}</p>
         <code class="path">{installModal.path}</code>
-        <button class="button" onclick={() => openFolder(installModal!.path)}>Abrir pasta</button>
-        <h4>Como instalar / atualizar</h4>
+        <button class="button" onclick={() => openFolder(installModal!.path)}>{$t('ui.SettingsPlugins.open_folder')}</button>
+        <h4>{$t('ui.SettingsPlugins.how_to_install_update')}</h4>
         <p class="hint">{installModal.hint}</p>
         <p class="hint small">
-          Se a extensão já está instalada, clique em "Recarregar" no <code>{installModal.browser === 'firefox' ? 'about:debugging' : 'chrome://extensions'}</code> apontando pra essa pasta — ou remova a antiga e adicione a nova.
+          {$t('ui.SettingsPlugins.if_the_extension_is_already_installed_cl')} <code>{installModal.browser === 'firefox' ? 'about:debugging' : 'chrome://extensions'}</code> {$t('ui.SettingsPlugins.pointing_to_this_folder_or_remove_the_ol')}
         </p>
       </div>
       <footer class="foot">
-        <button class="button" onclick={closeInstall}>Fechar</button>
+        <button class="button" onclick={closeInstall}>{$t('ui.SettingsPlugins.close_2')}</button>
       </footer>
     </div>
   </div>

@@ -975,7 +975,7 @@
 
   async function openTorrentFile() {
     const selected = await open({
-      title: "Select .torrent file",
+      title: $t('ui.Home.select_torrent_file'),
       filters: [{ name: "Torrent", extensions: ["torrent"] }],
       multiple: false,
     });

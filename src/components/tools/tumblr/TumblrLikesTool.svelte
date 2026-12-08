@@ -69,7 +69,7 @@
           <div class="group-row-title">{$t("tools.tbllikes.blog")}</div>
           <div class="group-row-sub">{$t("tools.tbllikes.blog_hint")}</div>
         </div>
-        <div class="group-row-trailing"><input class="input" type="text" placeholder="meublog" bind:value={blog} /></div>
+        <div class="group-row-trailing"><input class="input" type="text" placeholder={$t('ui.TumblrLikes.myblog')} bind:value={blog} /></div>
       </div>
       <div class="group-row">
         <div class="group-row-content">

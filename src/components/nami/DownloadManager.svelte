@@ -269,7 +269,7 @@
         handleUrlChange(text.trim());
       }
     } catch {
-      showToast('error', 'Clipboard permission was not granted');
+      showToast('error', $t('ui.NamiDownload.clipboard_permission_was_not_granted'));
     }
   }
 
@@ -289,26 +289,26 @@
     try {
       if (isSaved) {
         await deleteProfile(platform, targetUrl);
-        showToast('info', `Profile removed: ${currentCreator.name}`);
+        showToast('info', $t('ui.NamiDownload.profile_removed', { name: currentCreator.name }));
       } else {
         await saveProfile(platform, targetUrl);
-        showToast('success', `Profile saved: ${currentCreator.name}`);
+        showToast('success', $t('ui.NamiDownload.profile_saved', { name: currentCreator.name }));
       }
       await loadSavedProfiles();
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : String(err);
-      showToast('error', `Failed to update profile: ${msg}`);
+      showToast('error', $t('ui.NamiDownload.failed_to_update_profile', { msg }));
     }
   }
 
   async function handleDeleteSavedProfile(p: Profile) {
     try {
       await deleteProfile(p.platform, p.url);
-      showToast('info', `Removed ${p.username || p.url}`);
+      showToast('info', $t('ui.NamiDownload.removed', { name: p.username || p.url }));
       await loadSavedProfiles();
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : String(err);
-      showToast('error', `Failed to delete profile: ${msg}`);
+      showToast('error', $t('ui.NamiDownload.failed_to_delete_profile', { msg }));
     }
   }
 
@@ -318,7 +318,7 @@
 
   async function triggerDownloadForProfile(p: Profile & { _platformLabel?: string }) {
     if (missingOutputDir) {
-      showToast('error', 'Output directory is not set. Please configure in Settings.');
+      showToast('error', $t('ui.NamiDownload.output_directory_is_not_set_please_confi'));
       return;
     }
     const cached = getCachedCreator(p.platform, p.username || p.url);
@@ -346,10 +346,10 @@
         creatorMeta,
         buildDownloadConfig(p.platform),
       );
-      showToast('info', `Added ${p.username || p.url} to downloads`);
+      showToast('info', $t('ui.NamiDownload.added_to_downloads', { name: p.username || p.url }));
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : String(err);
-      showToast('error', `Failed to start download: ${msg}`);
+      showToast('error', $t('ui.NamiDownload.failed_to_start_download', { msg }));
     }
   }
 
@@ -371,7 +371,7 @@
         creatorSnapshot,
         downloadConfig,
       );
-      showToast('info', $t('librebox.added_to_downloads') || 'Added to downloads');
+      showToast('info', $t('librebox.added_to_downloads'));
       url = '';
       currentCreator = null;
       setDraft({ url: '', contentType, selectedProfileUrl: null });
@@ -388,27 +388,27 @@
     clearStoreStatus();
   }
 
-  const CONTENT_TYPES: Array<{ key: string; label: string }> = [
-    { key: 'all', label: 'All Posts' },
-    { key: 'photos', label: 'Photos' },
-    { key: 'videos', label: 'Videos' },
-    { key: 'stories', label: 'Stories' },
-    { key: 'highlights', label: 'Highlights' },
-  ];
+  const CONTENT_TYPES: Array<{ key: string; label: string }> = $derived([
+    { key: 'all', label: $t('ui.NamiDownload.all_posts') },
+    { key: 'photos', label: $t('ui.NamiDownload.photos') },
+    { key: 'videos', label: $t('ui.NamiDownload.videos') },
+    { key: 'stories', label: $t('ui.NamiDownload.stories') },
+    { key: 'highlights', label: $t('ui.NamiDownload.highlights') },
+  ]);
 
-  const DATE_RANGES: Array<{ key: string; label: string }> = [
-    { key: '', label: 'All' },
+  const DATE_RANGES: Array<{ key: string; label: string }> = $derived([
+    { key: '', label: $t('ui.NamiDownload.all') },
     { key: '7d', label: '7d' },
     { key: '30d', label: '30d' },
     { key: '1y', label: '1y' },
-  ];
+  ]);
 
-  const ITEM_LIMITS: Array<{ key: number | null; label: string }> = [
-    { key: null, label: 'All' },
+  const ITEM_LIMITS: Array<{ key: number | null; label: string }> = $derived([
+    { key: null, label: $t('ui.NamiDownload.all') },
     { key: 25, label: '25' },
     { key: 50, label: '50' },
     { key: 100, label: '100' },
-  ];
+  ]);
 </script>
 
 <div class="nami-home-stage">
@@ -426,14 +426,14 @@
       id="nami-url-input"
       class="url-input"
       type="text"
-      aria-label="Creator profile or media URL"
+      aria-label={$t('ui.NamiDownload.creator_profile_or_media_url')}
       bind:this={urlInputEl}
       bind:value={url}
       oninput={(e) => handleUrlChange((e.target as HTMLInputElement).value)}
       onkeydown={(e) => {
         if (e.key === 'Enter') startDownload();
       }}
-      placeholder="Paste creator profile or media URL..."
+      placeholder={$t('ui.NamiDownload.paste_creator_profile_or_media_url')}
       autocomplete="off"
       spellcheck="false"
     />
@@ -444,8 +444,8 @@
         class="clear-btn"
         onmousedown={(e) => e.preventDefault()}
         onclick={clearUrl}
-        title="Clear URL"
-        aria-label="Clear URL"
+        title={$t('ui.NamiDownload.clear_url')}
+        aria-label={$t('ui.NamiDownload.clear_url')}
       >
         <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor">
           <path d="M8 1.4a6.6 6.6 0 1 0 0 13.2A6.6 6.6 0 0 0 8 1.4zm2.35 3.5a.75.75 0 0 1 1.06 1.06L9.06 8l2.35 2.35a.75.75 0 1 1-1.06 1.06L8 9.06 5.65 11.4a.75.75 0 1 1-1.06-1.06L6.94 8 4.6 5.65A.75.75 0 0 1 5.65 4.6L8 6.94l2.35-2.04z" />
@@ -458,8 +458,8 @@
           class="go-btn stop-btn"
           onclick={handleStop}
           disabled={cancelling}
-          title={cancelling ? "Stopping..." : "Stop download"}
-          aria-label="Stop download"
+          title={cancelling ? "Stopping..." : $t('ui.NamiDownload.stop_download')}
+          aria-label={$t('ui.NamiDownload.stop_download')}
         >
           <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
             <rect x="6" y="6" width="12" height="12" rx="1" />
@@ -470,9 +470,9 @@
           type="button"
           class="go-btn"
           onclick={startDownload}
-          title="Download"
+          title={$t('ui.NamiDownload.download')}
           disabled={missingOutputDir || needsCookiesWarning || platformMismatch}
-          aria-label="Start download"
+          aria-label={$t('ui.NamiDownload.start_download')}
         >
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 5v14M6 13l6 6 6-6" />
@@ -485,7 +485,7 @@
         class="paste-btn"
         onclick={handlePaste}
       >
-        <span>Paste</span>
+        <span>{$t('ui.NamiDownload.paste')}</span>
         <kbd>Ctrl+V</kbd>
       </button>
     {/if}
@@ -494,7 +494,7 @@
   <!-- Detected Platform Feedback -->
   {#if currentCreator}
     <div class="feedback feedback-enter" data-supported="true">
-      <span class="feedback-text">{currentCreator.platformName} detected</span>
+      <span class="feedback-text">{$t('ui.NamiDownload.detected', { platform: currentCreator.platformName })}</span>
     </div>
   {/if}
 
@@ -507,25 +507,25 @@
 
   {#if missingOutputDir}
     <div class="notice notice-warning" role="alert">
-      <span>Output directory is not set.</span>
+      <span>{$t('ui.NamiDownload.output_directory_is_not_set')}</span>
       <button type="button" class="btn btn-sm btn-secondary" onclick={() => onSwitchToSettings?.()}>
-        Configure Settings
+        {$t('ui.NamiDownload.configure_settings')}
       </button>
     </div>
   {/if}
 
   {#if needsCookiesWarning}
     <div class="notice notice-warning" role="alert">
-      <span>Stories & Highlights require active cookies. Please connect a browser bridge in Settings.</span>
+      <span>{$t('ui.NamiDownload.stories_highlights_require_active_cookie')}</span>
       <button type="button" class="btn btn-sm btn-secondary" onclick={() => onSwitchToSettings?.()}>
-        Settings
+        {$t('ui.NamiDownload.settings')}
       </button>
     </div>
   {/if}
 
   <!-- Creator Inspector Panel (When URL is entered) -->
   {#if currentCreator}
-    <section class="home-panel" aria-label="Creator preview">
+    <section class="home-panel" aria-label={$t('ui.NamiDownload.creator_preview')}>
       <div class="home-panel-body">
         <!-- MediaPreview Row -->
         <div class="preview-container">
@@ -561,7 +561,7 @@
             class:btn-primary={isSaved}
             class:btn-secondary={!isSaved}
             onclick={toggleSaveProfile}
-            title={isSaved ? 'Remove from Saved' : 'Save Profile'}
+            title={isSaved ? $t('ui.NamiDownload.remove_from_saved') : $t('ui.NamiDownload.save_profile')}
           >
             <svg viewBox="0 0 24 24" width="13" height="13" fill={isSaved ? 'currentColor' : 'none'} stroke="currentColor" stroke-width="2">
               <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
@@ -572,7 +572,7 @@
 
         <!-- Scope / Content Type Segmented Selector -->
         <div class="category-block">
-          <span class="category-heading">CATEGORY</span>
+          <span class="category-heading">{$t('ui.NamiDownload.category')}</span>
           <div class="segmented segmented-lg" role="group">
             {#each CONTENT_TYPES as type (type.key)}
               <button
@@ -593,8 +593,8 @@
 
         <div class="options-grid">
           <div class="category-block">
-            <span class="category-heading">DATE RANGE</span>
-            <div class="segmented segmented-lg" role="group" aria-label="Date range">
+            <span class="category-heading">{$t('ui.NamiDownload.date_range')}</span>
+            <div class="segmented segmented-lg" role="group" aria-label={$t('ui.NamiDownload.date_range_2')}>
               {#each DATE_RANGES as range (range.key)}
                 <button
                   type="button"
@@ -613,8 +613,8 @@
           </div>
 
           <div class="category-block">
-            <span class="category-heading">ITEM LIMIT</span>
-            <div class="segmented segmented-lg" role="group" aria-label="Item limit">
+            <span class="category-heading">{$t('ui.NamiDownload.item_limit')}</span>
+            <div class="segmented segmented-lg" role="group" aria-label={$t('ui.NamiDownload.item_limit_2')}>
               {#each ITEM_LIMITS as opt (opt.label)}
                 <button
                   type="button"
@@ -646,7 +646,7 @@
             }}
           >
             <span class="option-dot" aria-hidden="true"></span>
-            <span>Resume checkpoint</span>
+            <span>{$t('ui.NamiDownload.resume_checkpoint')}</span>
           </button>
 
           <button
@@ -661,7 +661,7 @@
             }}
           >
             <span class="option-dot" aria-hidden="true"></span>
-            <span>Save JSON metadata</span>
+            <span>{$t('ui.NamiDownload.save_json_metadata')}</span>
           </button>
 
           {#if parsed.platform === 'x'}
@@ -677,7 +677,7 @@
               }}
             >
               <span class="option-dot" aria-hidden="true"></span>
-              <span>Skip replies</span>
+              <span>{$t('ui.NamiDownload.skip_replies')}</span>
             </button>
           {/if}
         </div>
@@ -690,7 +690,7 @@
             onclick={handleStop}
             disabled={cancelling}
           >
-            {cancelling ? 'Stopping...' : 'Stop Download'}
+            {cancelling ? $t('ui.NamiDownload.stopping') : $t('ui.NamiDownload.stop_download_2')}
           </button>
         {:else}
           <button
@@ -699,7 +699,7 @@
             onclick={startDownload}
             disabled={missingOutputDir || needsCookiesWarning || platformMismatch}
           >
-            Download
+            {$t('ui.NamiDownload.download')}
           </button>
         {/if}
       </div>
@@ -710,7 +710,7 @@
   {#if !url.trim()}
     <section class="saved-profiles-section">
       <div class="section-header">
-        <span class="section-header-title">Saved Profiles</span>
+        <span class="section-header-title">{$t('ui.NamiDownload.saved_profiles')}</span>
         <span class="badge badge-neutral">{savedProfiles.length}</span>
       </div>
 
@@ -755,12 +755,12 @@
                     triggerDownloadForProfile(profile);
                   }}
                 >
-                  Download
+                  {$t('ui.NamiDownload.download')}
                 </button>
                 <button
                   type="button"
                   class="btn btn-sm btn-ghost"
-                  title="Remove Profile"
+                  title={$t('ui.NamiDownload.remove_profile')}
                   onclick={(e) => {
                     e.stopPropagation();
                     handleDeleteSavedProfile(profile);
@@ -777,7 +777,7 @@
         </div>
       {:else}
         <div class="empty-state">
-          <p class="empty-state-hint">No saved profiles yet. Enter a URL above and click Save.</p>
+          <p class="empty-state-hint">{$t('ui.NamiDownload.no_saved_profiles_yet_enter_a_url_above_')}</p>
         </div>
       {/if}
     </section>

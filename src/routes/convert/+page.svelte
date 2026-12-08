@@ -405,7 +405,7 @@
             {#if hwAccel?.recommended_video_encoder}
               <option value={hwAccel.recommended_video_encoder}>{hwAccel.recommended_video_encoder} (GPU)</option>
             {/if}
-            <option value="copy">Copy (no re-encode)</option>
+            <option value="copy">{$t('ui.Convert.copy_no_re_encode')}</option>
           </select>
         </div>
         <div class="divider"></div>
@@ -418,7 +418,7 @@
             <option value="libvorbis">Vorbis</option>
             <option value="libopus">Opus</option>
             <option value="flac">FLAC</option>
-            <option value="copy">Copy (no re-encode)</option>
+            <option value="copy">{$t('ui.Convert.copy_no_re_encode')}</option>
           </select>
         </div>
         <div class="divider"></div>
@@ -437,11 +437,11 @@
         <div class="setting-row">
           <span class="setting-label">{$t('convert.preset')}</span>
           <select class="select" value={options.preset} onchange={(e) => updateOptions({ preset: (e.target as HTMLSelectElement).value })}>
-            <option value="ultrafast">Ultrafast</option>
-            <option value="fast">Fast</option>
-            <option value="medium">Medium</option>
-            <option value="slow">Slow</option>
-            <option value="veryslow">Very Slow</option>
+            <option value="ultrafast">{$t('ui.Convert.ultrafast')}</option>
+            <option value="fast">{$t('ui.Convert.fast')}</option>
+            <option value="medium">{$t('ui.Convert.medium')}</option>
+            <option value="slow">{$t('ui.Convert.slow')}</option>
+            <option value="veryslow">{$t('ui.Convert.very_slow')}</option>
           </select>
         </div>
         <div class="divider"></div>

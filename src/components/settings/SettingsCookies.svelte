@@ -214,7 +214,7 @@
   }
 
   async function handleImportPasteContent(content: string, sourceUrl: string, alias: string) {
-    await importContent(content, sourceUrl, alias, "Paste import");
+    await importContent(content, sourceUrl, alias, $t('ui.SettingsCookies.paste_import'));
   }
 
   async function handleView(domain: string, slug: string) {
@@ -237,7 +237,7 @@
       const saved = await saveDialog({
         title: $t("settings.cookies.export_dialog_title") as string,
         defaultPath: `${domain}-cookies.txt`,
-        filters: [{ name: "Netscape Cookies", extensions: ["txt"] }],
+        filters: [{ name: $t('ui.SettingsCookies.netscape_cookies'), extensions: ["txt"] }],
       });
       if (saved && typeof saved === "string") {
         await invoke("cookies_export_to", {
@@ -318,7 +318,7 @@
     showToast(
       "success",
       ($t("settings.cookies.bilibili.login_qr_success", { uname }) as string) ||
-        `Signed in as ${uname}`,
+        $t('ui.SettingsCookies.signed_in_as', { uname }),
     );
     await reload();
     const _ = slug;
@@ -335,7 +335,7 @@
       showToast(
         "success",
         ($t("settings.cookies.bilibili.login_qr_success", { uname: res.uname }) as string) ||
-          `Signed in as ${res.uname}`,
+          $t('ui.SettingsCookies.signed_in_as', { uname: res.uname }),
       );
       await reload();
     } catch (e) {
@@ -436,7 +436,7 @@
         ($t("settings.cookies.add_account_success", {
           slug: res.slug,
           count: String(res.cookie_count),
-        }) as string) ?? `Account added (${res.slug})`,
+        }) as string) ?? $t('ui.SettingsCookies.account_added', { slug: res.slug }),
       );
       addAccountOpen = false;
       await reload();
@@ -545,17 +545,17 @@
   {#if bucketList.length > 0}
     <div class="bulk-bar">
       <div class="bulk-info">
-        <span>{selectedCount} selected</span>
+        <span>{$t('ui.SettingsCookies.selected', { count: selectedCount })}</span>
       </div>
       <div class="bulk-actions">
         <button type="button" class="ghost-btn subtle" onclick={selectAllCookies}>
-          Select all
+          {$t('ui.SettingsCookies.select_all')}
         </button>
         <button type="button" class="ghost-btn subtle" onclick={clearCookieSelection} disabled={selectedCount === 0}>
           {$t("common.clear")}
         </button>
         <button type="button" class="danger-btn" onclick={askBulkClear} disabled={selectedCount === 0}>
-          delete
+          {$t('ui.SettingsCookies.delete')}
         </button>
       </div>
     </div>
@@ -697,15 +697,14 @@
     <div class="confirm" role="dialog" aria-label={$t("settings.cookies.confirm_clear_title") as string}>
       <h3>{$t("settings.cookies.confirm_clear_title")}</h3>
       <p>
-        Cookies for {selectedCount} account{selectedCount === 1 ? "" : "s"} go to the trash
-        (recoverable for 24h). Continue?
+        {$t('ui.SettingsCookies.cookies_for_account_s_go_to_the_trash_re', { count: selectedCount })}
       </p>
       <div class="confirm-actions">
         <button type="button" class="ghost-btn" onclick={() => confirmBulkClearOpen = false}>
           {$t("settings.cookies.confirm_clear_cancel")}
         </button>
         <button type="button" class="danger-btn" onclick={confirmBulkClear}>
-          delete
+          {$t('ui.SettingsCookies.delete')}
         </button>
       </div>
     </div>

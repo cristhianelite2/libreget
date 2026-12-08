@@ -139,7 +139,7 @@
     const parsedArgs = parseArgs(argsText);
     const check = validateYtdlpArgs(parsedArgs);
     if (!check.valid) {
-      showToast("error", `Security error: disallowed argument "${check.disallowed}"`);
+      showToast("error", $t('ui.LibreboxAdvanced.security_error_disallowed_argument', { arg: check.disallowed }));
       return;
     }
 

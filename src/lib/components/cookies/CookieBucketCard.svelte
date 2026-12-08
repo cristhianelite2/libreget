@@ -260,7 +260,7 @@
         </button>
       {/if}
       {#if onToggleEnabled}
-        <label class="bucket-enabled-toggle" title={bucketEnabled ? "Use cookies for this domain" : "Cookies disabled for this domain"}>
+        <label class="bucket-enabled-toggle" title={bucketEnabled ? $t('ui.CookieBucket.use_cookies_for_this_domain') : $t('ui.CookieBucket.cookies_disabled_for_this_domain')}>
           <input
             type="checkbox"
             checked={bucketEnabled}

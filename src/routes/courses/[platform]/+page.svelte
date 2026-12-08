@@ -246,7 +246,7 @@
       if (msg.includes("Unknown command") || msg.includes("not found") || msg.includes("No handler")) {
         configError = $t("courses.update_plugin_for_platform");
       } else {
-        configError = msg || "Failed to load platform config";
+        configError = msg || $t('ui.CoursePlatform.failed_to_load_platform_config');
       }
       checking = false;
       return;
@@ -353,7 +353,7 @@
 
       const loginUrl = getField("url");
       if (!loginUrl) {
-        error = "No login URL configured for this platform";
+        error = $t('ui.CoursePlatform.no_login_url_configured_for_this_platfor');
         loading = false;
         return;
       }
@@ -455,9 +455,9 @@
         try {
           const id = getItemId(item);
           await pluginInvoke("courses", config.commands.cancel, { courseId: id });
-          showToast("info", "Download cancelled");
+          showToast("info", $t('ui.CoursePlatform.download_cancelled'));
         } catch (e: any) {
-          showToast("error", typeof e === "string" ? e : e.message ?? "Cancel failed");
+          showToast("error", typeof e === "string" ? e : e.message ?? $t('ui.CoursePlatform.cancel_failed'));
         }
       }
       return;
@@ -603,7 +603,7 @@
         <h2>{config.name}</h2>
         <span class="subtext">{items.length === 1 ? $t("hotmart.course_count_one", { count: items.length }) : $t("hotmart.course_count", { count: items.length })}</span>
       </div>
-      <p class="empty-text">{$t("courses.no_search_results") ?? "No matching courses"}</p>
+      <p class="empty-text">{$t("courses.no_search_results") ?? $t('ui.CoursePlatform.no_matching_courses')}</p>
     {:else}
       <div class="courses-header">
         <h2>{config.name}</h2>
@@ -679,8 +679,8 @@
               class:active={loginTabIndex === i}
               onclick={() => { loginTabIndex = i; error = ""; }}
             >
-              {#if method.method_type === "email_password"}Email & Password
-              {:else if method.method_type === "email_only"}Email
+              {#if method.method_type === "email_password"}{$t('ui.CoursePlatform.email_password')}
+              {:else if method.method_type === "email_only"}{$t('ui.CoursePlatform.email')}
               {:else if method.method_type === "token"}Token
               {:else if method.method_type === "cookies"}Cookies
               {:else if method.method_type === "browser"}{$t("courses.browser")}
@@ -744,11 +744,11 @@
           {:else if currentMethod.method_type === "token"}
             <label class="field">
               <span class="field-label">Token</span>
-              <textarea placeholder="Paste token or cookie string..." bind:value={token} class="input token-input" disabled={loading} required></textarea>
+              <textarea placeholder={$t('ui.CoursePlatform.paste_token_or_cookie_string')} bind:value={token} class="input token-input" disabled={loading} required></textarea>
             </label>
             <label class="file-upload-label">
               <input type="file" accept=".json,.txt" onchange={handleFileUpload} class="file-input" />
-              <span class="button file-btn">{$t("udemy.upload_file") ?? "Upload file"}</span>
+              <span class="button file-btn">{$t("udemy.upload_file") ?? $t('ui.CoursePlatform.upload_file')}</span>
             </label>
           {:else if currentMethod.method_type === "cookies"}
             {#if cookieAccounts.length > 0}
@@ -770,7 +770,7 @@
             </label>
             <label class="file-upload-label">
               <input type="file" accept=".json,.txt" onchange={handleFileUpload} class="file-input" />
-              <span class="button file-btn">{$t("udemy.upload_file") ?? "Upload file"}</span>
+              <span class="button file-btn">{$t("udemy.upload_file") ?? $t('ui.CoursePlatform.upload_file')}</span>
             </label>
           {/if}
 

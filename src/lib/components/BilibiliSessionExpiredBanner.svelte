@@ -48,7 +48,7 @@
       showToast(
         "success",
         ($t("settings.cookies.bilibili.login_qr_success", { uname: res.uname }) as string) ||
-          `Signed in as ${res.uname}`,
+          $t('ui.BilibiliBanner.signed_in_as', { uname: res.uname }),
       );
       try {
         localStorage.removeItem(DISMISS_KEY);

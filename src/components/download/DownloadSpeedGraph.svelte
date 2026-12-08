@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from "$lib/i18n";
   import { formatSpeed, type SpeedPoint } from "$lib/stores/download-store.svelte";
 
   interface Props {
@@ -76,7 +77,7 @@
 <div
   class="speed-graph"
   style:width="{width}px" style:height="{height}px"
-  title="Now: {formatSpeed(currentBps)} • Peak: {formatSpeed(peakBps)}"
+  title={$t('ui.SpeedGraph.now_peak', { now: formatSpeed(currentBps), peak: formatSpeed(peakBps) })}
   aria-hidden="true"
 >
   <svg viewBox="0 0 100 100" preserveAspectRatio="none">

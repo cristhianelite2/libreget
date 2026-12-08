@@ -199,7 +199,7 @@
           <div class="group-row-title">{$t("tools.hosts.whitelist")}</div>
           <div class="group-row-sub">{$t("tools.hosts.whitelist_hint")}</div>
         </div>
-        <div class="group-row-trailing"><input class="input" bind:value={whitelistText} placeholder="exemplo.com" /></div>
+        <div class="group-row-trailing"><input class="input" bind:value={whitelistText} placeholder={$t('ui.Hosts.example_com')} /></div>
       </div>
       <div class="group-row">
         <div class="group-row-content">
@@ -207,7 +207,7 @@
           <div class="group-row-sub">{$t("tools.hosts.extra_hint")}</div>
         </div>
         <div class="group-row-trailing btn-row">
-          <input class="input" bind:value={extraText} placeholder="anuncio.exemplo.com" />
+          <input class="input" bind:value={extraText} placeholder={$t('ui.Hosts.ads_example_com')} />
           <select class="input" bind:value={ip}><option value="0.0.0.0">0.0.0.0</option><option value="127.0.0.1">127.0.0.1</option></select>
         </div>
       </div>

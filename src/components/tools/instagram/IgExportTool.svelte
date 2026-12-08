@@ -22,7 +22,7 @@
   const TABS = ["not_following_back", "fans", "pending_sent", "close_friends", "recently_unfollowed", "received_requests", "blocked", "restricted", "hide_story_from", "followers", "following"] as const;
 
   async function open(kind: "zip" | "dir") {
-    const p = kind === "zip" ? await pickFile([{ name: "Instagram export", extensions: ["zip"] }]) : await pickDir();
+    const p = kind === "zip" ? await pickFile([{ name: $t('ui.IgExport.instagram_export'), extensions: ["zip"] }]) : await pickDir();
     if (!p) return;
     busy = true;
     report = null;

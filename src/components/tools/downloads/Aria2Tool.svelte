@@ -37,7 +37,7 @@
   <section>
     <div class="group">
       <div class="group-row"><div class="group-row-content"><div class="group-row-title">aria2c</div><div class="group-row-sub">{#if !status}…{:else if status.installed}{status.version ?? ""} · <span class="mono">{status.path}</span>{:else}{$t("tools.common.not_installed")} · {$t("tools.aria2.install_hint")}{/if}</div></div></div>
-      <div class="group-row"><div class="group-row-content"><input class="input" type="url" bind:value={url} placeholder="https://…/arquivo.zip" onkeydown={(e) => e.key === "Enter" && run()} /></div></div>
+      <div class="group-row"><div class="group-row-content"><input class="input" type="url" bind:value={url} placeholder={$t('ui.Aria2.https_file_zip')} onkeydown={(e) => e.key === "Enter" && run()} /></div></div>
       <div class="group-row">
         <div class="group-row-content"><div class="group-row-title">{$t("tools.common.output_folder")}</div><div class="group-row-sub mono">{dest || $t("tools.common.ask_on_run")}</div></div>
         <div class="group-row-trailing"><button class="btn btn-secondary btn-sm" type="button" onclick={async () => { const d = await pickDir(); if (d) dest = d; }}>{$t("tools.common.choose")}</button></div>

@@ -31,13 +31,13 @@
 
   let { onSwitchToDownload }: Props = $props();
 
-  const platforms = [
-    { key: 'all', label: 'All' },
+  const platforms = $derived([
+    { key: 'all', label: $t('ui.NamiHistory.all') },
     { key: 'instagram', label: 'Instagram' },
     { key: 'tiktok', label: 'TikTok' },
     { key: 'facebook', label: 'Facebook' },
     { key: 'x', label: 'X' },
-  ];
+  ]);
 
   const BATCH_SIZE = 30;
   let visibleCount = $state(BATCH_SIZE);
@@ -89,10 +89,10 @@
   async function handleDelete(record: NamiMediaRecord) {
     try {
       await deleteRecord(record.id);
-      showToast('info', 'Record removed from history');
+      showToast('info', $t('ui.NamiHistory.record_removed_from_history'));
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : String(err);
-      showToast('error', `Failed to remove: ${msg}`);
+      showToast('error', $t('ui.NamiHistory.failed_to_remove', { msg }));
     }
   }
 
@@ -101,11 +101,11 @@
       await reconcileDisk();
       const stats = getReconcileStats();
       if (stats) {
-        showToast('success', `Reconcile complete: checked ${stats.checked}, cleaned ${stats.removed} missing files`);
+        showToast('success', $t('ui.NamiHistory.reconcile_complete_checked_cleaned_missi', { checked: stats.checked, removed: stats.removed }));
       }
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : String(err);
-      showToast('error', `Reconcile failed: ${msg}`);
+      showToast('error', $t('ui.NamiHistory.reconcile_failed', { msg }));
     }
   }
 </script>
@@ -133,7 +133,7 @@
       class="btn btn-sm btn-secondary"
       onclick={handleReconcile}
       disabled={isReconciling() || isLoading()}
-      title="Verify media existence on disk and prune missing items"
+      title={$t('ui.NamiHistory.verify_media_existence_on_disk_and_prune')}
     >
       <svg
         viewBox="0 0 16 16"
@@ -151,7 +151,7 @@
         <path d="M14.5 8a6.5 6.5 0 0 1-11.1 4.6L2 11" />
         <path d="M2 14v-3h3" />
       </svg>
-      <span>{isReconciling() ? 'Reconciling...' : 'Reconcile Disk'}</span>
+      <span>{isReconciling() ? $t('ui.NamiHistory.reconciling') : $t('ui.NamiHistory.reconcile_disk')}</span>
     </button>
   </div>
 
@@ -162,7 +162,7 @@
       class="input input-lg input-search"
       value={getSearchQuery()}
       oninput={(e) => setSearchQuery((e.target as HTMLInputElement).value)}
-      placeholder="Search history by author, filename, or post ID..."
+      placeholder={$t('ui.NamiHistory.search_history_by_author_filename_or_pos')}
       autocomplete="off"
       spellcheck="false"
     />
@@ -177,7 +177,7 @@
 
   {#if getReconcileStats()}
     <div class="notice notice-info" role="status">
-      <span>Checked {getReconcileStats()?.checked ?? 0} items, removed {getReconcileStats()?.removed ?? 0} missing files.</span>
+      <span>{$t('ui.NamiHistory.checked_items_removed_missing_files', { checked: getReconcileStats()?.checked ?? 0, removed: getReconcileStats()?.removed ?? 0 })}</span>
       <button type="button" class="btn btn-sm btn-ghost" onclick={clearReconcileStats}>×</button>
     </div>
   {/if}
@@ -186,15 +186,15 @@
   {#if isLoading()}
     <div class="empty-state">
       <div class="spinner"></div>
-      <p class="empty-state-hint">Loading download ledger...</p>
+      <p class="empty-state-hint">{$t('ui.NamiHistory.loading_download_ledger')}</p>
     </div>
   {:else if getFilteredRecords().length === 0}
     <div class="empty-state surface-card">
-      <p class="empty-state-title">No download history found</p>
-      <p class="empty-state-hint">Files archived from Instagram, TikTok, Facebook, and X will appear here automatically.</p>
+      <p class="empty-state-title">{$t('ui.NamiHistory.no_download_history_found')}</p>
+      <p class="empty-state-hint">{$t('ui.NamiHistory.files_archived_from_instagram_tiktok_fac')}</p>
       {#if onSwitchToDownload}
         <button type="button" class="btn btn-primary" onclick={onSwitchToDownload}>
-          Start Archiving
+          {$t('ui.NamiHistory.start_archiving')}
         </button>
       {/if}
     </div>
@@ -251,9 +251,9 @@
                 e.stopPropagation();
                 openFile(record.file_path);
               }}
-              title="Open Media File"
+              title={$t('ui.NamiHistory.open_media_file')}
             >
-              Open
+              {$t('ui.NamiHistory.open')}
             </button>
 
             <button
@@ -263,15 +263,15 @@
                 e.stopPropagation();
                 openFolder(record.file_path);
               }}
-              title="Open Containing Folder"
+              title={$t('ui.NamiHistory.open_containing_folder')}
             >
-              Folder
+              {$t('ui.NamiHistory.folder')}
             </button>
 
             <button
               type="button"
               class="btn btn-sm btn-ghost"
-              title="Delete ledger record"
+              title={$t('ui.NamiHistory.delete_ledger_record')}
               onclick={(e) => {
                 e.stopPropagation();
                 handleDelete(record);

@@ -102,7 +102,7 @@
     {#if item.badge === "downloads" && badgeCount > 0}
       <span class="mac-nav-badge live">{badgeLabel}</span>
     {:else if item.href === "/settings" && updateInfo.available}
-      <span class="mac-nav-badge live update-badge">UPDATE</span>
+      <span class="mac-nav-badge live update-badge">{$t('ui.Sidebar.update')}</span>
     {/if}
   </a>
 {/snippet}

@@ -216,8 +216,8 @@
       <div class="divider"></div>
       <div class="setting-row">
         <div class="setting-col">
-          <span class="setting-label">Official repository</span>
-          <span class="setting-hint">Download release zips (v0.4.5), report issues, or inspect source code.</span>
+          <span class="setting-label">{$t('ui.SettingsExtension.official_repository')}</span>
+          <span class="setting-hint">{$t('ui.SettingsExtension.download_release_zips_v0_4_5_report_issu')}</span>
         </div>
         <a
           class="bridge-action"

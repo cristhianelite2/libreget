@@ -9,7 +9,7 @@
     type Profile,
   } from '$lib/api/nami';
   import { showToast } from '$lib/stores/toast-store.svelte';
-  import { t } from '$lib/i18n';
+  import { t, locale } from '$lib/i18n';
   import { getCachedCreator, resolveCreatorMetadata } from '$lib/nami/metadata';
   import { parseProfileUrl } from '$lib/utils/nami_parser';
 
@@ -95,7 +95,7 @@
     try {
       await saveProfile(activePlatform, trimmedUrl);
       newUrl = '';
-      showToast('success', 'Profile added successfully');
+      showToast('success', $t('ui.NamiProfiles.profile_added_successfully'));
       await loadPlatformProfiles();
     } catch (err) {
       error = errorMessage(err, $t('nami.failed_to_add_profile') as string);
@@ -107,7 +107,7 @@
   async function removeProfile(url: string) {
     try {
       await deleteProfile(activePlatform, url);
-      showToast('info', 'Profile deleted');
+      showToast('info', $t('ui.NamiProfiles.profile_deleted'));
       await loadPlatformProfiles();
     } catch (err) {
       error = errorMessage(err, $t('nami.failed_to_delete_profile') as string);
@@ -117,9 +117,9 @@
   }
 
   function formatSynced(timestamp?: number | null): string {
-    if (!timestamp) return 'Never downloaded';
+    if (!timestamp) return $t('ui.NamiProfiles.never_downloaded');
     const d = new Date(timestamp * 1000);
-    return `Downloaded ${d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}`;
+    return $t('ui.NamiProfiles.downloaded', { date: d.toLocaleDateString($locale, { month: 'short', day: 'numeric' }) });
   }
 
   async function handlePull(profile: Profile) {
@@ -129,15 +129,15 @@
     try {
       const res = await pullCreator(profile.url, activePlatform);
       if (res.success) {
-        syncFeedback = `Downloaded ${res.files_downloaded} new files from ${profile.username || profile.url}`;
+        syncFeedback = $t('ui.NamiProfiles.downloaded_new_files_from', { count: res.files_downloaded, name: profile.username || profile.url }) as string;
         showToast('success', syncFeedback);
         await loadPlatformProfiles();
       } else {
-        error = res.message || 'Download failed';
+        error = res.message || $t('ui.NamiProfiles.download_failed');
         showToast('error', error);
       }
     } catch (err) {
-      error = errorMessage(err, 'Failed to download profile');
+      error = errorMessage(err, $t('ui.NamiProfiles.failed_to_download_profile'));
       showToast('error', error);
     } finally {
       syncingProfileUrl = null;
@@ -151,11 +151,11 @@
     error = '';
     try {
       const summary = await pullAllCreators(activePlatform);
-      syncFeedback = `Batch download complete: ${summary.total_downloaded} files downloaded across ${summary.succeeded} creators`;
+      syncFeedback = $t('ui.NamiProfiles.batch_download_complete_files_downloaded', { files: summary.total_downloaded, creators: summary.succeeded }) as string;
       showToast('success', syncFeedback);
       await loadPlatformProfiles();
     } catch (err) {
-      error = errorMessage(err, 'Failed to download all creators');
+      error = errorMessage(err, $t('ui.NamiProfiles.failed_to_download_all_creators'));
       showToast('error', error);
     } finally {
       syncingAll = false;
@@ -195,7 +195,7 @@
       class="input input-lg"
       type="text"
       bind:value={newUrl}
-      placeholder="Add creator profile URL or @username..."
+      placeholder={$t('ui.NamiProfiles.add_creator_profile_url_or_username')}
       onkeydown={(e) => e.key === 'Enter' && addProfile()}
       autocomplete="off"
       spellcheck="false"
@@ -206,7 +206,7 @@
       onclick={addProfile}
       disabled={!newUrl.trim() || loading}
     >
-      Add Profile
+      {$t('ui.NamiProfiles.add_profile')}
     </button>
   </div>
 
@@ -227,7 +227,7 @@
   <!-- Header Bar -->
   <div class="pm-section-head">
     <div class="pm-count-badge">
-      <span class="section-header-title">{activePlatform.toUpperCase()} PROFILES</span>
+      <span class="section-header-title">{$t('ui.NamiProfiles.profiles', { platform: activePlatform.toUpperCase() })}</span>
       <span class="badge badge-neutral">{profiles.length}</span>
     </div>
 
@@ -250,7 +250,7 @@
       >
         <path d="M8 1.5v8.5M4.5 6.5l3.5 3.5 3.5-3.5M2 13.5h12" />
       </svg>
-      <span>{syncingAll ? 'Downloading...' : 'Download All'}</span>
+      <span>{syncingAll ? $t('ui.NamiProfiles.downloading') : $t('ui.NamiProfiles.download_all')}</span>
     </button>
   </div>
 
@@ -258,12 +258,12 @@
   {#if loading}
     <div class="empty-state">
       <div class="spinner"></div>
-      <p class="empty-state-hint">Loading profiles...</p>
+      <p class="empty-state-hint">{$t('ui.NamiProfiles.loading_profiles')}</p>
     </div>
   {:else if profiles.length === 0}
     <div class="empty-state surface-card">
-      <p class="empty-state-title">No profiles added for {activePlatform}</p>
-      <p class="empty-state-hint">Paste a username or profile URL above to track and download creator media.</p>
+      <p class="empty-state-title">{$t('ui.NamiProfiles.no_profiles_added_for', { platform: activePlatform })}</p>
+      <p class="empty-state-hint">{$t('ui.NamiProfiles.paste_a_username_or_profile_url_above_to')}</p>
     </div>
   {:else}
     <div class="surface-card">
@@ -309,7 +309,7 @@
                 handlePull(profile);
               }}
               disabled={syncingProfileUrl === profile.url}
-              title="Download creator updates"
+              title={$t('ui.NamiProfiles.download_creator_updates')}
             >
               <svg
                 viewBox="0 0 16 16"
@@ -322,13 +322,13 @@
               >
                 <path d="M8 1.5v8.5M4.5 6.5l3.5 3.5 3.5-3.5M2 13.5h12" />
               </svg>
-              <span>{syncingProfileUrl === profile.url ? 'Downloading...' : 'Download'}</span>
+              <span>{syncingProfileUrl === profile.url ? $t('ui.NamiProfiles.downloading') : 'Download'}</span>
             </button>
 
             <button
               type="button"
               class="btn btn-sm btn-ghost"
-              title="Remove Profile"
+              title={$t('ui.NamiProfiles.remove_profile')}
               onclick={(e) => {
                 e.stopPropagation();
                 removeProfile(profile.url);

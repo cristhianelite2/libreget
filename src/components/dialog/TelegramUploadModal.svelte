@@ -265,7 +265,7 @@
               id="tg-bot-chat"
               type="text"
               class="input-full"
-              placeholder="@channel_username, chat_id or -100123456789"
+              placeholder={$t('ui.TelegramUpload.channel_username_chat_id_or_100123456789')}
               bind:value={destChatId}
             />
           </div>

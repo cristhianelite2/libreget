@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from "$lib/i18n";
   type Props = {
     open: boolean;
     onClose: () => void;
@@ -9,51 +10,51 @@
   type Shortcut = { keys: string[]; label: string };
   type Group = { title: string; items: Shortcut[] };
 
-  const groups: Group[] = [
+  const groups: Group[] = $derived([
     {
-      title: "Reprodução",
+      title: $t('ui.PlayerHelp.playback'),
       items: [
-        { keys: ["Espaço"], label: "Play / Pausar" },
-        { keys: ["F"], label: "Tela cheia" },
-        { keys: ["M"], label: "Mutar / Desmutar" },
-        { keys: ["T"], label: "Modo cinema" },
-        { keys: ["Esc"], label: "Sair do fullscreen / Fechar" },
+        { keys: [$t('ui.PlayerHelp.space')], label: $t('ui.PlayerHelp.play_pause') },
+        { keys: ["F"], label: $t('ui.PlayerHelp.full_screen') },
+        { keys: ["M"], label: $t('ui.PlayerHelp.mute_unmute') },
+        { keys: ["T"], label: $t('ui.PlayerHelp.theater_mode') },
+        { keys: ["Esc"], label: $t('ui.PlayerHelp.exit_full_screen_close') },
       ],
     },
     {
-      title: "Navegação",
+      title: $t('ui.PlayerHelp.navigation'),
       items: [
-        { keys: ["←", "J"], label: "Voltar 10s" },
-        { keys: ["→", "L", "K"], label: "Avançar 10s" },
-        { keys: ["Shift", "+", "J"], label: "Voltar 3s (fine seek)" },
-        { keys: ["Shift", "+", "L"], label: "Avançar 3s (fine seek)" },
-        { keys: [","], label: "Frame anterior (pausado)" },
-        { keys: ["."], label: "Próximo frame (pausado)" },
-        { keys: ["0", "—", "9"], label: "Pular pra 0%, 10%, … 90%" },
+        { keys: ["←", "J"], label: $t('ui.PlayerHelp.back_10s') },
+        { keys: ["→", "L", "K"], label: $t('ui.PlayerHelp.forward_10s') },
+        { keys: ["Shift", "+", "J"], label: $t('ui.PlayerHelp.back_3s_fine_seek') },
+        { keys: ["Shift", "+", "L"], label: $t('ui.PlayerHelp.forward_3s_fine_seek') },
+        { keys: [","], label: $t('ui.PlayerHelp.previous_frame_paused') },
+        { keys: ["."], label: $t('ui.PlayerHelp.next_frame_paused') },
+        { keys: ["0", "—", "9"], label: $t('ui.PlayerHelp.jump_to_0_10_90') },
       ],
     },
     {
-      title: "Velocidade",
+      title: $t('ui.PlayerHelp.speed'),
       items: [
-        { keys: ["["], label: "Diminuir velocidade" },
-        { keys: ["]"], label: "Aumentar velocidade" },
+        { keys: ["["], label: $t('ui.PlayerHelp.slow_down') },
+        { keys: ["]"], label: $t('ui.PlayerHelp.speed_up') },
       ],
     },
     {
-      title: "Legendas / Notas",
+      title: $t('ui.PlayerHelp.subtitles_notes'),
       items: [
-        { keys: ["C"], label: "Próxima legenda (cycle)" },
-        { keys: ["N"], label: "Adicionar nota no timestamp" },
+        { keys: ["C"], label: $t('ui.PlayerHelp.next_subtitle_cycle') },
+        { keys: ["N"], label: $t('ui.PlayerHelp.add_note_at_timestamp') },
       ],
     },
     {
-      title: "Geral",
+      title: $t('ui.PlayerHelp.general_settings'),
       items: [
-        { keys: ["?"], label: "Mostrar este painel" },
-        { keys: ["/"], label: "Buscar (em qualquer rota)" },
+        { keys: ["?"], label: $t('ui.PlayerHelp.show_this_panel') },
+        { keys: ["/"], label: $t('ui.PlayerHelp.search_on_any_screen') },
       ],
     },
-  ];
+  ]);
 
   function onBackdropKey(e: KeyboardEvent) {
     if (e.key === "Escape" || e.key === "?" || e.key === "/") {
@@ -68,15 +69,15 @@
     class="overlay"
     role="dialog"
     aria-modal="true"
-    aria-label="Atalhos de teclado"
+    aria-label={$t('ui.PlayerHelp.keyboard_shortcuts')}
     tabindex="-1"
     onkeydown={onBackdropKey}
   >
-    <button type="button" class="bg-btn" aria-label="Fechar" onclick={onClose}></button>
+    <button type="button" class="bg-btn" aria-label={$t('ui.PlayerHelp.close')} onclick={onClose}></button>
     <div class="modal" role="document">
       <header class="head">
-        <h2>Atalhos de teclado</h2>
-        <button type="button" class="close" aria-label="Fechar" onclick={onClose}>×</button>
+        <h2>{$t('ui.PlayerHelp.keyboard_shortcuts')}</h2>
+        <button type="button" class="close" aria-label={$t('ui.PlayerHelp.close')} onclick={onClose}>×</button>
       </header>
       <div class="body">
         {#each groups as g (g.title)}
@@ -102,7 +103,7 @@
         {/each}
       </div>
       <footer class="foot">
-        Pressione <kbd>?</kbd> ou <kbd>Esc</kbd> para fechar
+        {$t('ui.PlayerHelp.press')} <kbd>?</kbd> {$t('ui.PlayerHelp.or')} <kbd>Esc</kbd> {$t('ui.PlayerHelp.to_close')}
       </footer>
     </div>
   </div>

@@ -63,7 +63,7 @@
           <div class="group-row-title">{$t("tools.tblbackup.blog")}</div>
           <div class="group-row-sub">{$t("tools.tblbackup.blog_hint")}</div>
         </div>
-        <div class="group-row-trailing"><input class="input" type="text" placeholder="meublog" bind:value={blog} /></div>
+        <div class="group-row-trailing"><input class="input" type="text" placeholder={$t('ui.TumblrBackup.myblog')} bind:value={blog} /></div>
       </div>
       <div class="group-row">
         <div class="group-row-content">

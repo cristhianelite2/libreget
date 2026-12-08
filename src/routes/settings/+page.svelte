@@ -49,7 +49,7 @@
 
   async function chooseCookieFile() {
     const selected = await open({
-      title: "Select cookies.txt file",
+      title: $t('ui.SettingsPage.select_cookies_txt_file'),
       filters: [{ name: "Cookies", extensions: ["txt"] }],
       multiple: false,
     });

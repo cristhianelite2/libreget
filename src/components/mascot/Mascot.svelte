@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from "$lib/i18n";
   import { untrack } from "svelte";
 
   type MascotEmotion = "idle" | "downloading" | "error" | "stalled" | "queue" | "complete" | "amazed";
@@ -69,7 +70,7 @@
   {#if !errored}
     <img
       src={currentSrc}
-      alt="LibreGet mascot"
+      alt={$t('ui.Mascot.libreget_mascot')}
       class="mascot-img"
       class:visible={showCurrent}
       onload={onCurrentLoad}

@@ -93,7 +93,7 @@
     { value: "Inter", label: "Inter", family: "any", bundled: true },
     { value: "DM Sans", label: "DM Sans", family: "any", bundled: true },
     { value: "IBM Plex Mono", label: "IBM Plex Mono", family: "any", bundled: true },
-    { value: "system-ui", label: "System default", family: "any", bundled: false },
+    { value: "system-ui", label: $t('ui.TypographySample.system_default'), family: "any", bundled: false },
   ];
 
   const DEFAULTS: TypographySettings = {
@@ -359,16 +359,15 @@
         </div>
       </div>
       <div class="preview-pane">
-        <h1 class="preview-h1">Aula 03 · Anatomia do coração</h1>
-        <h2 class="preview-h2">Conceitos chave</h2>
+        <h1 class="preview-h1">{$t('ui.TypographySample.lesson_03_anatomy_of_the_heart')}</h1>
+        <h2 class="preview-h2">{$t('ui.TypographySample.key_concepts')}</h2>
         <p class="preview-body">
-          O coração tem <a class="preview-link">[[câmaras cardíacas]]</a>
-          divididas em átrios e ventrículos. O ventrículo esquerdo é mais musculoso
-          porque bombeia sangue contra a resistência sistêmica.
+          {$t('ui.TypographySample.the_heart_has')} <a class="preview-link">{$t('ui.TypographySample.heart_chambers')}</a>
+          {$t('ui.TypographySample.divided_into_atria_and_ventricles_the_le')}
         </p>
         <ul class="preview-list">
-          <li>Átrio direito recebe sangue venoso da veia cava.</li>
-          <li>Ventrículo esquerdo bombeia para a aorta.</li>
+          <li>{$t('ui.TypographySample.the_right_atrium_receives_venous_blood_f')}</li>
+          <li>{$t('ui.TypographySample.the_left_ventricle_pumps_into_the_aorta')}</li>
         </ul>
         <pre class="preview-code"><code>{`def calcular_fc_max(idade: int) -> int:
     return 220 - idade`}</code></pre>

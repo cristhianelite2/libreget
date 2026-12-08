@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from "$lib/i18n";
   import { invoke } from "@tauri-apps/api/core";
   import { open as openDialog } from "@tauri-apps/plugin-dialog";
   import { emit } from "@tauri-apps/api/event";
@@ -151,21 +152,21 @@
 
 <section class="clip-page">
   <header class="head">
-    <h1>File clip</h1>
+    <h1>{$t('ui.FileClip.file_clip')}</h1>
     <p class="subtitle">
-      Pick a video file and extract a portion. Uses fast stream copy when possible (no quality loss).
+      {$t('ui.FileClip.pick_a_video_file_and_extract_a_portion_')}
     </p>
   </header>
 
   <section class="picker-card">
     <div class="picker-row">
       <button type="button" class="pick-btn" onclick={pickFile} disabled={busy}>
-        {sourcePath ? "Change file" : "Pick video file"}
+        {sourcePath ? $t('ui.FileClip.change_file') : $t('ui.FileClip.pick_video_file')}
       </button>
       {#if sourceLabel}
         <span class="filename mono" title={sourcePath ?? ""}>{sourceLabel}</span>
       {:else}
-        <span class="filename muted">No file selected</span>
+        <span class="filename muted">{$t('ui.FileClip.no_file_selected')}</span>
       {/if}
     </div>
 
@@ -180,7 +181,7 @@
           class="player"
         ></video>
         <div class="player-time mono">
-          <span>Now: {fmtTime(videoCurrent)}</span>
+          <span>{$t('ui.FileClip.now', { time: fmtTime(videoCurrent) })}</span>
           {#if videoDuration > 0}
             <span class="muted"> / {fmtTime(videoDuration)}</span>
           {/if}
@@ -189,27 +190,27 @@
 
       <div class="markers">
         <div class="marker">
-          <span class="marker-label">In</span>
+          <span class="marker-label">{$t('ui.FileClip.in')}</span>
           <span class="marker-value mono">{fmtTime(startSecs)}</span>
           <button type="button" class="marker-btn" onclick={setStartHere} disabled={busy}>
-            Set here
+            {$t('ui.FileClip.set_here')}
           </button>
           <button type="button" class="marker-btn" onclick={jumpToStart} disabled={busy}>
-            ↩ Jump
+            {$t('ui.FileClip.jump')}
           </button>
         </div>
         <div class="marker">
-          <span class="marker-label">Out</span>
+          <span class="marker-label">{$t('ui.FileClip.out')}</span>
           <span class="marker-value mono">{fmtTime(endSecs)}</span>
           <button type="button" class="marker-btn" onclick={setEndHere} disabled={busy}>
-            Set here
+            {$t('ui.FileClip.set_here')}
           </button>
           <button type="button" class="marker-btn" onclick={jumpToEnd} disabled={busy}>
-            ↩ Jump
+            {$t('ui.FileClip.jump')}
           </button>
         </div>
         <div class="marker dur">
-          <span class="marker-label">Duration</span>
+          <span class="marker-label">{$t('ui.FileClip.duration')}</span>
           <span class="marker-value mono">{fmtTime(durationSecs)}</span>
         </div>
       </div>
@@ -221,25 +222,25 @@
   </section>
 
   {#if lastError}
-    <div class="error" role="alert"><strong>Error:</strong> {lastError}</div>
+    <div class="error" role="alert"><strong>{$t('ui.FileClip.error')}</strong> {lastError}</div>
   {/if}
 
   {#if lastResult}
     <section class="result-card">
-      <h2>Clip ready</h2>
+      <h2>{$t('ui.FileClip.clip_ready')}</h2>
       <div class="result-stats">
         <div class="stat">
-          <span class="stat-label">Duration</span>
+          <span class="stat-label">{$t('ui.FileClip.duration')}</span>
           <span class="stat-value mono">{fmtTime(lastResult.duration_secs)}</span>
         </div>
         <div class="stat">
-          <span class="stat-label">Size</span>
+          <span class="stat-label">{$t('ui.FileClip.size')}</span>
           <span class="stat-value mono">{fmtSize(lastResult.size_bytes)}</span>
         </div>
         <div class="stat">
-          <span class="stat-label">Method</span>
+          <span class="stat-label">{$t('ui.FileClip.method')}</span>
           <span class="stat-value mono">
-            {lastResult.used_reencode ? "Re-encoded" : "Stream copy"}
+            {lastResult.used_reencode ? $t('ui.FileClip.re_encoded') : $t('ui.FileClip.stream_copy')}
           </span>
         </div>
       </div>
@@ -247,15 +248,14 @@
         {lastResult.output_path}
       </div>
       <div class="result-actions">
-        <a href="/downloads" class="btn-link">View in queue</a>
-        <button type="button" class="btn-reveal" onclick={revealResult}>Open folder</button>
+        <a href="/downloads" class="btn-link">{$t('ui.FileClip.view_in_queue')}</a>
+        <button type="button" class="btn-reveal" onclick={revealResult}>{$t('ui.FileClip.open_folder')}</button>
       </div>
     </section>
   {/if}
 
   <p class="hint">
-    Tip: stream copy is instant but starts at the nearest keyframe (might begin 1-2s before/after the
-    requested start). For precise cuts, the system falls back to re-encoding automatically.
+    {$t('ui.FileClip.tip_stream_copy_is_instant_but_starts_at')}
   </p>
 </section>
 

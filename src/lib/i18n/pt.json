@@ -5434,5 +5434,351 @@
     "test_extract_cookies": "Testar Ponte",
     "testing_cookies": "Testando...",
     "cookies_bridge_hint": "A ponte sem extensão lê automaticamente cookies de sessão do seu navegador."
+  },
+  "ui": {
+    "NamiDownload": {
+      "profile_removed": "Profile removed: {{name}}",
+      "profile_saved": "Profile saved: {{name}}",
+      "failed_to_update_profile": "Failed to update profile: {{msg}}",
+      "removed": "Removed {{name}}",
+      "failed_to_delete_profile": "Failed to delete profile: {{msg}}",
+      "added_to_downloads": "Added {{name}} to downloads",
+      "failed_to_start_download": "Failed to start download: {{msg}}",
+      "detected": "{{platform}} detected",
+      "creator_profile_or_media_url": "Creator profile or media URL",
+      "paste_creator_profile_or_media_url": "Paste creator profile or media URL...",
+      "clear_url": "Clear URL",
+      "stop_download": "Stop download",
+      "download": "Download",
+      "start_download": "Start download",
+      "paste": "Paste",
+      "output_directory_is_not_set": "Output directory is not set.",
+      "configure_settings": "Configure Settings",
+      "stories_highlights_require_active_cookie": "Stories & Highlights require active cookies. Please connect a browser bridge in Settings.",
+      "settings": "Settings",
+      "creator_preview": "Creator preview",
+      "remove_from_saved": "Remove from Saved",
+      "save_profile": "Save Profile",
+      "category": "CATEGORY",
+      "date_range": "DATE RANGE",
+      "date_range_2": "Date range",
+      "item_limit": "ITEM LIMIT",
+      "item_limit_2": "Item limit",
+      "resume_checkpoint": "Resume checkpoint",
+      "save_json_metadata": "Save JSON metadata",
+      "skip_replies": "Skip replies",
+      "stop_download_2": "Stop Download",
+      "saved_profiles": "Saved Profiles",
+      "remove_profile": "Remove Profile",
+      "no_saved_profiles_yet_enter_a_url_above_": "No saved profiles yet. Enter a URL above and click Save.",
+      "clipboard_permission_was_not_granted": "Clipboard permission was not granted",
+      "output_directory_is_not_set_please_confi": "Output directory is not set. Please configure in Settings.",
+      "all_posts": "All Posts",
+      "photos": "Photos",
+      "videos": "Videos",
+      "stories": "Stories",
+      "highlights": "Highlights",
+      "all": "All",
+      "stopping": "Stopping..."
+    },
+    "NamiHistory": {
+      "failed_to_remove": "Failed to remove: {{msg}}",
+      "reconcile_complete_checked_cleaned_missi": "Reconcile complete: checked {{checked}}, cleaned {{removed}} missing files",
+      "reconcile_failed": "Reconcile failed: {{msg}}",
+      "checked_items_removed_missing_files": "Checked {{checked}} items, removed {{removed}} missing files.",
+      "verify_media_existence_on_disk_and_prune": "Verify media existence on disk and prune missing items",
+      "reconcile_disk": "Reconcile Disk",
+      "search_history_by_author_filename_or_pos": "Search history by author, filename, or post ID...",
+      "loading_download_ledger": "Loading download ledger...",
+      "no_download_history_found": "No download history found",
+      "files_archived_from_instagram_tiktok_fac": "Files archived from Instagram, TikTok, Facebook, and X will appear here automatically.",
+      "start_archiving": "Start Archiving",
+      "open_media_file": "Open Media File",
+      "open": "Open",
+      "open_containing_folder": "Open Containing Folder",
+      "folder": "Folder",
+      "delete_ledger_record": "Delete ledger record",
+      "all": "All",
+      "record_removed_from_history": "Record removed from history",
+      "reconciling": "Reconciling..."
+    },
+    "NamiProfiles": {
+      "downloaded": "Downloaded {{date}}",
+      "downloaded_new_files_from": "Downloaded {{count}} new files from {{name}}",
+      "batch_download_complete_files_downloaded": "Batch download complete: {{files}} files downloaded across {{creators}} creators",
+      "profiles": "{{platform}} PROFILES",
+      "no_profiles_added_for": "No profiles added for {{platform}}",
+      "add_creator_profile_url_or_username": "Add creator profile URL or @username...",
+      "add_profile": "Add Profile",
+      "download_all": "Download All",
+      "loading_profiles": "Loading profiles...",
+      "paste_a_username_or_profile_url_above_to": "Paste a username or profile URL above to track and download creator media.",
+      "download_creator_updates": "Download creator updates",
+      "remove_profile": "Remove Profile",
+      "profile_added_successfully": "Profile added successfully",
+      "profile_deleted": "Profile deleted",
+      "never_downloaded": "Never downloaded",
+      "download_failed": "Download failed",
+      "failed_to_download_profile": "Failed to download profile",
+      "failed_to_download_all_creators": "Failed to download all creators",
+      "downloading": "Downloading..."
+    },
+    "NamiSettings": {
+      "default": "(Default)",
+      "storage_destination": "STORAGE & DESTINATION",
+      "output_directory": "Output Directory",
+      "destination_directory_for_all_saved_medi": "Destination directory for all saved media and archives.",
+      "not_configured": "Not configured",
+      "browse": "Browse...",
+      "automatic_browser_cookie_bridge": "AUTOMATIC BROWSER COOKIE BRIDGE",
+      "browser_session_bridge": "Browser Session Bridge",
+      "automatically_reads_session_credentials_": "Automatically reads session credentials to download private posts, stories, and highlights without manual file exports.",
+      "system_default_automatic": "System Default (Automatic)",
+      "disabled_no_browser_cookies": "Disabled (No Browser Cookies)",
+      "verify_session_cookies_can_be_reached": "Verify session cookies can be reached",
+      "test_bridge": "Test Bridge",
+      "manual_cookie_jar_optional": "Manual Cookie Jar (Optional)",
+      "use_a_netscape_cookies_txt_file_instead_": "Use a Netscape cookies.txt file instead of the automatic browser bridge.",
+      "clear": "Clear",
+      "select_file": "Select File...",
+      "save_settings": "Save Settings",
+      "select_nami_output_directory": "Select Nami Output Directory",
+      "select_netscape_cookies_file": "Select Netscape Cookies File",
+      "netscape_cookies_txt_cookies": "Netscape Cookies (*.txt, *.cookies)",
+      "all_files": "All Files (*.*)",
+      "browser_bridge_connected_successfully": "Browser bridge connected successfully",
+      "bridge_test_failed": "Bridge test failed",
+      "nami_settings_saved_successfully": "Nami settings saved successfully",
+      "failed_to_save_settings": "Failed to save settings",
+      "testing": "Testing...",
+      "change": "Change...",
+      "saving": "Saving..."
+    },
+    "PlayerHelp": {
+      "keyboard_shortcuts": "Atalhos de teclado",
+      "close": "Fechar",
+      "press": "Pressione",
+      "or": "ou",
+      "to_close": "para fechar",
+      "playback": "Reprodução",
+      "space": "Espaço",
+      "play_pause": "Play / Pausar",
+      "full_screen": "Tela cheia",
+      "mute_unmute": "Mutar / Desmutar",
+      "theater_mode": "Modo cinema",
+      "exit_full_screen_close": "Sair do fullscreen / Fechar",
+      "navigation": "Navegação",
+      "back_10s": "Voltar 10s",
+      "forward_10s": "Avançar 10s",
+      "back_3s_fine_seek": "Voltar 3s (fine seek)",
+      "forward_3s_fine_seek": "Avançar 3s (fine seek)",
+      "previous_frame_paused": "Frame anterior (pausado)",
+      "next_frame_paused": "Próximo frame (pausado)",
+      "jump_to_0_10_90": "Pular pra 0%, 10%, … 90%",
+      "speed": "Velocidade",
+      "slow_down": "Diminuir velocidade",
+      "speed_up": "Aumentar velocidade",
+      "subtitles_notes": "Legendas / Notas",
+      "next_subtitle_cycle": "Próxima legenda (cycle)",
+      "add_note_at_timestamp": "Adicionar nota no timestamp",
+      "general_settings": "Geral",
+      "show_this_panel": "Mostrar este painel",
+      "search_on_any_screen": "Buscar (em qualquer rota)"
+    },
+    "PlayerBinge": {
+      "next_lesson_in_s": "Próxima aula em {{s}}s",
+      "continue": "Continuar",
+      "cancel": "Cancelar",
+      "continue_now": "Continuar agora"
+    },
+    "PlayerChapters": {
+      "chapters": "Capítulos"
+    },
+    "PlayerShell": {
+      "speed": "Velocidade ({{speed}}×)",
+      "video_player": "Reprodutor de vídeo",
+      "play": "Reproduzir",
+      "chapters": "Capítulos",
+      "close_chapters": "Fechar capítulos",
+      "back": "Voltar",
+      "close": "Fechar",
+      "progress": "Progresso",
+      "credits": "Créditos",
+      "back_10s": "Voltar 10s",
+      "forward_10s": "Avançar 10s",
+      "volume_level": "Volume",
+      "unmute": "Ativar som",
+      "subtitles": "Legendas",
+      "audio": "Áudio",
+      "theater_mode": "Modo cinema",
+      "full_screen": "Tela cheia",
+      "off": "Off",
+      "speed_2": "Velocidade",
+      "pause": "Pausar"
+    },
+    "PlayerHeatmap": {
+      "lesson_seek_analysis": "Análise de seeks na aula",
+      "analysis": "Análise",
+      "rewind_distribution": "Distribuição de retornos",
+      "seeks": "seeks",
+      "each_bar_is_10_seconds_tall_bars_show_wh": "Cada barra representa 10 segundos. Barras altas indicam onde você (ou outros) voltaram mais — provavelmente trecho mais difícil.",
+      "seek_heatmap": "Heatmap de seeks"
+    },
+    "PlayerSkip": {
+      "skip_intro": "Pular intro",
+      "skip_credits": "Pular créditos"
+    },
+    "PlayerSponsor": {
+      "skip": "Pular",
+      "dismiss": "Dispensar"
+    },
+    "TelegramBrowser": {
+      "telegram_denied_access": "Telegram negou acesso: {{error}}",
+      "telegram_returned_filter_errors_this_cha": "Telegram returned filter errors: {{errors}}. This channel may be protected (saving disabled) or access_hash expired. Try leaving and rejoining the chat in official Telegram.",
+      "the_channel_has_messages_but_none_with_d": "The channel has {{count}} messages but none with detectable media. Check that the messages have attached videos (not just links).",
+      "telegram_list_media_timeout_ms_probably_": "telegram_list_media timeout ({{ms}}ms) — probably FLOOD_WAIT, try again in a few seconds",
+      "the_channel_seems_to_have_no_media_reach": "Channel parece não ter mídia acessível via API (broadcast protegido ou content sem media). Verifique no Telegram oficial se vê os videos."
+    },
+    "SettingsPlugins": {
+      "install_update_extension": "Instalar / Atualizar extensão",
+      "if_the_extension_is_already_installed_cl": "Se a extensão já está instalada, clique em \"Recarregar\" no",
+      "pointing_to_this_folder_or_remove_the_ol": "apontando pra essa pasta — ou remova a antiga e adicione a nova.",
+      "official_repository": "Official repository",
+      "v0_4_5_releases_source_code_and_standalo": "v0.4.5 releases, source code, and standalone install zips.",
+      "close": "fechar",
+      "the_extension_was_extracted_to": "A extensão foi extraída para:",
+      "open_folder": "Abrir pasta",
+      "how_to_install_update": "Como instalar / atualizar",
+      "close_2": "Fechar"
+    },
+    "SettingsExtension": {
+      "official_repository": "Official repository",
+      "download_release_zips_v0_4_5_report_issu": "Download release zips (v0.4.5), report issues, or inspect source code."
+    },
+    "SettingsCookies": {
+      "selected": "{{count}} selected",
+      "cookies_for_account_s_go_to_the_trash_re": "Cookies for {{count}} account(s) go to the trash (recoverable for 24h). Continue?",
+      "signed_in_as": "Signed in as {{uname}}",
+      "account_added": "Account added ({{slug}})",
+      "select_all": "Select all",
+      "delete": "delete",
+      "paste_import": "Paste import",
+      "netscape_cookies": "Netscape Cookies"
+    },
+    "BilibiliBanner": {
+      "signed_in_as": "Signed in as {{uname}}"
+    },
+    "CookieBucket": {
+      "use_cookies_for_this_domain": "Use cookies for this domain",
+      "cookies_disabled_for_this_domain": "Cookies disabled for this domain"
+    },
+    "TypographySample": {
+      "lesson_03_anatomy_of_the_heart": "Aula 03 · Anatomia do coração",
+      "key_concepts": "Conceitos chave",
+      "the_heart_has": "O coração tem",
+      "heart_chambers": "[[câmaras cardíacas]]",
+      "divided_into_atria_and_ventricles_the_le": "divididas em átrios e ventrículos. O ventrículo esquerdo é mais musculoso porque bombeia sangue contra a resistência sistêmica.",
+      "the_right_atrium_receives_venous_blood_f": "Átrio direito recebe sangue venoso da veia cava.",
+      "the_left_ventricle_pumps_into_the_aorta": "Ventrículo esquerdo bombeia para a aorta.",
+      "system_default": "System default"
+    },
+    "FileClip": {
+      "now": "Now: {{time}}",
+      "file_clip": "File clip",
+      "pick_a_video_file_and_extract_a_portion_": "Pick a video file and extract a portion. Uses fast stream copy when possible (no quality loss).",
+      "change_file": "Change file",
+      "pick_video_file": "Pick video file",
+      "no_file_selected": "No file selected",
+      "in": "In",
+      "set_here": "Set here",
+      "jump": "↩ Jump",
+      "out": "Out",
+      "duration": "Duration",
+      "error": "Error:",
+      "clip_ready": "Clip ready",
+      "size": "Size",
+      "method": "Method",
+      "stream_copy": "Stream copy",
+      "view_in_queue": "View in queue",
+      "open_folder": "Open folder",
+      "tip_stream_copy_is_instant_but_starts_at": "Tip: stream copy is instant but starts at the nearest keyframe (might begin 1-2s before/after the requested start). For precise cuts, the system falls back to re-encoding automatically.",
+      "re_encoded": "Re-encoded"
+    },
+    "Convert": {
+      "copy_no_re_encode": "Copy (no re-encode)",
+      "ultrafast": "Ultrafast",
+      "fast": "Fast",
+      "medium": "Medium",
+      "slow": "Slow",
+      "very_slow": "Very Slow"
+    },
+    "CoursePlatform": {
+      "no_matching_courses": "No matching courses",
+      "email_password": "Email & Password",
+      "email": "Email",
+      "paste_token_or_cookie_string": "Paste token or cookie string...",
+      "upload_file": "Upload file",
+      "failed_to_load_platform_config": "Failed to load platform config",
+      "no_login_url_configured_for_this_platfor": "No login URL configured for this platform",
+      "download_cancelled": "Download cancelled",
+      "cancel_failed": "Cancel failed"
+    },
+    "Downloads": {
+      "progress_indeterminate": "Progress indeterminate",
+      "download_cancelled": "Download cancelled"
+    },
+    "Marketplace": {
+      "libreget_error": "LibreGet error"
+    },
+    "Home": {
+      "select_torrent_file": "Select .torrent file"
+    },
+    "SettingsPage": {
+      "select_cookies_txt_file": "Select cookies.txt file"
+    },
+    "DebugPanel": {
+      "failed_to_copy_report": "Failed to copy report"
+    },
+    "Announcement": {
+      "close_announcement": "Close announcement",
+      "dismiss": "Dismiss"
+    },
+    "TelegramUpload": {
+      "channel_username_chat_id_or_100123456789": "@channel_username, chat_id or -100123456789"
+    },
+    "LibreboxAdvanced": {
+      "security_error_disallowed_argument": "Security error: disallowed argument \"{{arg}}\""
+    },
+    "SpeedGraph": {
+      "now_peak": "Now: {{now}} • Peak: {{peak}}"
+    },
+    "Mascot": {
+      "libreget_mascot": "LibreGet mascot"
+    },
+    "Sidebar": {
+      "update": "UPDATE"
+    },
+    "Aria2": {
+      "https_file_zip": "https://…/arquivo.zip"
+    },
+    "Manifest": {
+      "name_mp4": "nome.mp4"
+    },
+    "Hosts": {
+      "example_com": "exemplo.com",
+      "ads_example_com": "anuncio.exemplo.com"
+    },
+    "TumblrBackup": {
+      "myblog": "meublog"
+    },
+    "TumblrLikes": {
+      "myblog": "meublog"
+    },
+    "Ctf": {
+      "binary": "binário"
+    },
+    "IgExport": {
+      "instagram_export": "Instagram export"
+    }
   }
 }
